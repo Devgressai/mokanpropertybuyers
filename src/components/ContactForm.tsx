@@ -14,6 +14,7 @@
 // is merely safe today. Nothing here calls submitLead, touches
 // process.env, or talks to Resend -- that all stays server-side in the
 // route handler.
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FIELD_LIMITS, isValidEmail, isValidPhone } from "@/lib/lead-validation";
 
@@ -277,6 +278,13 @@ export function ContactForm() {
       >
         {state === "submitting" ? "Sending…" : "Request my cash offer"}
       </button>
+      <p className="text-sm text-slate">
+        We use your details to respond to your request. See our{" "}
+        <Link href="/privacy" className="underline hover:text-clay-ink">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
